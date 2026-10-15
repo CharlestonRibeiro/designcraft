@@ -1,307 +1,295 @@
-<p align="center">
-  <a href="https://getartcraft.com/">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/artcraft-logo-white.svg">
-      <img alt="ArtCraft" src="docs/brand/artcraft-logo.svg" width="200">
-    </picture>
-  </a>
-</p>
-
-
 <h1 align="center">DesignCraft</h1>
 
 <p align="center">
-  <b>Page layout and publishing; an open-source, clean-room reimplementation of Adobe InDesign, rebuilt in pure Rust.</b>
+  <b>Diagramação e publicação: uma reimplementação clean-room e de código aberto do Adobe InDesign, refeita em Rust puro.</b>
 </p>
 
 <p align="center">
-  A fast, open-source, clean-room take on the Adobe InDesign workflow. It runs natively on macOS,
-  Windows and Linux, and in the browser via WebAssembly.<br>
-  <i>By the ArtCraft team.</i>
+  Uma versão rápida, de código aberto e clean-room do fluxo de trabalho do Adobe InDesign. Roda nativamente no macOS,
+  Windows e Linux, e no navegador via WebAssembly.<br>
+  <i>Da equipe ArtCraft.</i>
 </p>
 
 <p align="center">
-  <img alt="Written in Rust" src="https://img.shields.io/badge/written%20in-Rust-4d7a0a?style=flat-square&logo=rust&logoColor=white">
-  <img alt="Runs on macOS, Windows, Linux and the web" src="https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-7bb51c?style=flat-square">
-  <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-4d7a0a?style=flat-square">
-  <img alt="Agent-drivable over MCP" src="https://img.shields.io/badge/agents-MCP-7bb51c?style=flat-square">
+  <img alt="Escrito em Rust" src="https://img.shields.io/badge/written%20in-Rust-4d7a0a?style=flat-square&logo=rust&logoColor=white">
+  <img alt="Roda no macOS, Windows, Linux e na web" src="https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux%20%C2%B7%20Web-7bb51c?style=flat-square">
+  <img alt="Licença: MIT OU Apache-2.0" src="https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-4d7a0a?style=flat-square">
+  <img alt="Controlável por agentes via MCP" src="https://img.shields.io/badge/agents-MCP-7bb51c?style=flat-square">
 </p>
 
-<p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
-</p>
+> [!NOTE]
+> **Cópia privada** de [storytold/designcraft](https://github.com/storytold/designcraft), com o README traduzido para o português. O projeto original é mantido pela equipe ArtCraft.
 
 <p align="center">
-  <a href="https://getartcraft.com/apps/designcraft"><b>DesignCraft on getartcraft.com</b></a> ·
+  <a href="https://getartcraft.com/apps/designcraft"><b>DesignCraft no getartcraft.com</b></a> ·
   <a href="https://getartcraft.com/">ArtCraft</a> ·
-  <a href="https://getartcraft.com/apps">All Crafting Apps</a>
+  <a href="https://getartcraft.com/apps">Todos os Crafting Apps</a>
 </p>
 
 <br>
 
 <p align="center">
-  <img src="docs/images/ui-spread.png" alt="DesignCraft showing a magazine spread: a threaded three-column story is selected with its in/out ports and thread line, the Control panel shows its position in picas and the Properties panel its text frame options" width="100%">
-  <br><sub><b>Quarterly, Spring Issue</b>: threaded three-column body text, a wrapped pull quote and parent-page folios, all set by DesignCraft's own paragraph composer.</sub>
+  <img src="docs/images/ui-spread.png" alt="DesignCraft mostrando uma página dupla de revista: uma matéria encadeada em três colunas está selecionada com suas portas de entrada/saída e a linha de encadeamento, o painel Controle mostra a posição em paicas e o painel Propriedades, as opções do quadro de texto" width="100%">
+  <br><sub><b>Quarterly, edição de primavera</b>: texto corrido encadeado em três colunas, uma citação em destaque com contorno de texto e fólios da página-mãe, tudo composto pelo próprio compositor de parágrafos do DesignCraft.</sub>
 </p>
 
 > [!NOTE]
-> **ArtCraft is a community of artists from all walks of life.** Digital, generative, music,
-> games &mdash; if you make things, you're one of us. **[Come say hi on Discord](https://discord.gg/artcraft).**
+> **A ArtCraft é uma comunidade de artistas de todos os tipos.** Digital, generativa, música,
+> games &mdash; se você cria coisas, você é um de nós. **[Venha dar um oi no Discord](https://discord.gg/artcraft).**
 
 <p align="center">
-  <a href="#the-sample-magazine">The sample magazine</a> ·
-  <a href="#why-designcraft">Why DesignCraft</a> ·
-  <a href="#quick-start">Quick start</a> ·
+  <a href="#a-revista-de-exemplo">A revista de exemplo</a> ·
+  <a href="#por-que-o-designcraft">Por que o DesignCraft</a> ·
+  <a href="#início-rápido">Início rápido</a> ·
   <a href="#web">Web</a> ·
-  <a href="#architecture">Architecture</a> ·
+  <a href="#arquitetura">Arquitetura</a> ·
   <a href="#downloads">Downloads</a> ·
-  <a href="#the-crafting-apps">The Crafting Apps</a> ·
-  <a href="#license-and-credits">License and credits</a>
+  <a href="#os-crafting-apps">Os Crafting Apps</a> ·
+  <a href="#licença-e-créditos">Licença e créditos</a>
 </p>
 
-## The sample magazine
+## A revista de exemplo
 
-Every page below was laid out by DesignCraft from code (`crates/engine/src/sample.rs`) and exported
-by its own renderer. Try it yourself with `File → New → Sample Document`, or start the app with
+Cada página abaixo foi diagramada pelo DesignCraft a partir de código (`crates/engine/src/sample.rs`) e exportada
+pelo próprio renderizador. Experimente com `Arquivo → Novo → Documento de Exemplo`, ou inicie o app com
 `--sample`.
 
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/page-cover.png" alt="Magazine cover for The Spring Issue, No. 01: a dusk landscape of layered purple hills under a large pale sun, with the white serif headline The Quiet Art of Layout and an italic deck below" width="100%"><p align="center"><sub><b>Cover.</b> A full-bleed graphic frame, display type and an italic deck.</sub></p></td>
-<td width="50%" valign="top"><img src="docs/images/page-2.png" alt="Feature opener titled Notes on the Grid, with an orange FEATURE · DESIGN kicker over a rule, an italic deck, a wide landscape picture with a small caption, and two columns of justified body text above a QUARTERLY folio" width="100%"><p align="center"><sub><b>Styles.</b> Kicker rule, headline, deck, caption and justified two-column body.</sub></p></td>
+<td width="50%" valign="top"><img src="docs/images/page-cover.png" alt="Capa de revista The Spring Issue, Nº 01: uma paisagem ao entardecer com colinas roxas em camadas sob um grande sol pálido, com o título serifado branco The Quiet Art of Layout e uma linha fina em itálico abaixo" width="100%"><p align="center"><sub><b>Capa.</b> Um quadro gráfico com sangria total, tipografia de destaque e uma linha fina em itálico.</sub></p></td>
+<td width="50%" valign="top"><img src="docs/images/page-2.png" alt="Abertura de matéria intitulada Notes on the Grid, com um chapéu laranja FEATURE · DESIGN sobre um fio, uma linha fina em itálico, uma foto larga de paisagem com legenda pequena e duas colunas de texto justificado acima de um fólio QUARTERLY" width="100%"><p align="center"><sub><b>Estilos.</b> Fio do chapéu, título, linha fina, legenda e texto justificado em duas colunas.</sub></p></td>
 </tr>
 <tr>
-<td width="50%" valign="top"><img src="docs/images/page-3.png" alt="Three-column page of justified, hyphenated body text that wraps around a shaded pull quote reading The best layouts disappear. What remains is the story., with a gradient rule and SPRING ISSUE folio at the foot" width="100%"><p align="center"><sub><b>Threading, columns and text wrap.</b> One story flows through three columns and around the pull quote.</sub></p></td>
-<td width="50%" valign="top"><img src="docs/images/page-4.png" alt="Coming Next page titled Color, Ink and Paper on a plum background, with four swatch circles labeled Ink Plum, Sunset, C=100 M=0 Y=0 K=0 and Paper Warm, above a short paragraph of body text" width="100%"><p align="center"><sub><b>Swatches.</b> Named colors and a CMYK process swatch, laid out as a palette.</sub></p></td>
+<td width="50%" valign="top"><img src="docs/images/page-3.png" alt="Página de três colunas de texto justificado e hifenizado que contorna uma citação em destaque sombreada dizendo The best layouts disappear. What remains is the story., com um fio em gradiente e o fólio SPRING ISSUE no rodapé" width="100%"><p align="center"><sub><b>Encadeamento, colunas e contorno de texto.</b> Uma matéria corre por três colunas e em volta da citação em destaque.</sub></p></td>
+<td width="50%" valign="top"><img src="docs/images/page-4.png" alt="Página Coming Next intitulada Color, Ink and Paper sobre fundo ameixa, com quatro círculos de amostras chamados Ink Plum, Sunset, C=100 M=0 Y=0 K=0 e Paper Warm, acima de um parágrafo curto de texto" width="100%"><p align="center"><sub><b>Amostras.</b> Cores nomeadas e uma amostra de processo CMYK, dispostas como paleta.</sub></p></td>
 </tr>
 </table>
 
-## Why DesignCraft
+## Por que o DesignCraft
 
-- **Familiar.** InDesign's layout, tools, menus, panels and shortcuts: spreads and parent pages,
-  frames and threaded stories, the Control panel, paragraph and character styles, swatches, text
-  wrap and more. If you know InDesign, you already know how to use it.
-- **Beautiful type.** A Knuth–Plass paragraph composer (plus single-line), dictionary hyphenation
-  (the public-domain Moby word list plus our own trained patterns), word, letter and glyph-scaling
-  justification, keeps, optical margin alignment, columns, baseline grid, tabs, rules and shading.
-  Line breaks are identical on screen and in PDF.
-- **Fast.** Multithreaded SIMD rendering (vello_cpu), copy-on-write documents with O(1) undo
-  snapshots, and cached composition.
-- **Open.** A documented native format, IDML import and export, editable PowerPoint export, and PNG, PDF (PDF/X-4, PDF/A-2b)
-  and EPUB export.
+- **Familiar.** Layout, ferramentas, menus, painéis e atalhos do InDesign: páginas duplas e páginas-mãe,
+  quadros e matérias encadeadas, o painel Controle, estilos de parágrafo e de caractere, amostras, contorno
+  de texto e mais. Se você conhece o InDesign, já sabe usar.
+- **Tipografia bonita.** Um compositor de parágrafos Knuth–Plass (além do de linha única), hifenização por dicionário
+  (a lista de palavras Moby, de domínio público, mais nossos próprios padrões treinados), justificação por palavra, letra e
+  escala de glifos, controles de manter junto, alinhamento óptico de margem, colunas, grade de linha de base, tabulações, fios e sombreamento.
+  As quebras de linha são idênticas na tela e no PDF.
+- **Rápido.** Renderização SIMD multithread (vello_cpu), documentos copy-on-write com snapshots de desfazer
+  em O(1) e composição em cache.
+- **Aberto.** Um formato nativo documentado, importação e exportação IDML, exportação editável para PowerPoint, e exportação PNG, PDF (PDF/X-4, PDF/A-2b)
+  e EPUB.
 
-  No subscription, no licence server, no telemetry.
-- **Agent-native.** Every menu item, tool gesture, panel control and dialog can be driven over a
-  JSON control channel and an **MCP server**, so Claude and other agents can lay out and edit
-  documents like a designer. See [`docs/control-protocol.md`](docs/control-protocol.md) and
+  Sem assinatura, sem servidor de licenças, sem telemetria.
+- **Nativo para agentes.** Todo item de menu, gesto de ferramenta, controle de painel e caixa de diálogo pode ser controlado por um
+  canal de controle JSON e por um **servidor MCP**, então o Claude e outros agentes podem diagramar e editar
+  documentos como um designer. Veja [`docs/control-protocol.md`](docs/control-protocol.md) e
   [`docs/mcp.md`](docs/mcp.md).
-- **Everywhere.** One Rust codebase for desktop and the web.
+- **Em todo lugar.** Um único código Rust para desktop e web.
 
-## Quick start
+## Início rápido
 
-The egui frontend requires Rust 1.95 or newer (including its shared `craft-ui` components).
+O frontend egui exige Rust 1.95 ou mais recente (incluindo os componentes compartilhados `craft-ui`).
 
 ```sh
-cargo run --release -p designcraft                         # desktop app (start screen)
-cargo run --release -p designcraft -- --sample             # open the sample magazine
-cargo run --release -p designcraft -- --sample --control 7979   # + JSON control channel
-cargo run --release -p designcraft-cli -- run --sample --all-pages out/       # headless: render every page to PNG
-cargo run --release -p designcraft-cli -- commands         # list every command
-cargo run --release -p designcraft-cli -- script --help    # command script syntax (docs/agents.md)
-cargo xtask ci                                             # fmt, clippy, tests, assets, layering, wasm
+cargo run --release -p designcraft                         # app desktop (tela inicial)
+cargo run --release -p designcraft -- --sample             # abre a revista de exemplo
+cargo run --release -p designcraft -- --sample --control 7979   # + canal de controle JSON
+cargo run --release -p designcraft-cli -- run --sample --all-pages out/       # sem interface: renderiza todas as páginas em PNG
+cargo run --release -p designcraft-cli -- commands         # lista todos os comandos
+cargo run --release -p designcraft-cli -- script --help    # sintaxe de scripts de comandos (docs/agents.md)
+cargo xtask ci                                             # fmt, clippy, testes, recursos, camadas, wasm
 ```
 
-Japanese text (UI and documents) uses fonts from
-[storytold/craft-fonts](https://github.com/storytold/craft-fonts), an optional build input (font
-files are never committed here; see craftrules
+O texto em japonês (interface e documentos) usa fontes do
+[storytold/craft-fonts](https://github.com/storytold/craft-fonts), uma entrada opcional de build (arquivos de
+fontes nunca são enviados para cá; veja em craftrules
 [`standards/fonts.md`](https://github.com/storytold/craftrules/blob/main/standards/fonts.md)):
 
 ```sh
 git clone https://github.com/storytold/craft-fonts ../craft-fonts
-CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release -p designcraft   # absolute path
+CRAFT_FONTS_DIR="$PWD/../craft-fonts" cargo run --release -p designcraft   # caminho absoluto
 ```
 
-Without it, Japanese falls back to the system's fonts (none on the web). Release builds always
-include it.
+Sem ele, o japonês usa as fontes do sistema (nenhuma na web). As builds de release sempre
+incluem.
 
-To drive a running app, send JSON lines to `127.0.0.1:7979`. The protocol is described in
+Para controlar um app em execução, envie linhas JSON para `127.0.0.1:7979`. O protocolo está descrito em
 [`docs/control-protocol.md`](docs/control-protocol.md).
 
 ### Logs
 
-The desktop app writes its `log` records to standard error and to `logs/designcraft.log` in the
-settings directory, beside `ui.json` and `prefs.json` (Linux `~/.config/designcraft/logs/`, or
+O app desktop grava seus registros de `log` na saída de erro padrão e em `logs/designcraft.log` no
+diretório de configurações, ao lado de `ui.json` e `prefs.json` (Linux `~/.config/designcraft/logs/`, ou
 `$XDG_CONFIG_HOME/designcraft/logs/`; macOS `~/Library/Application Support/DesignCraft/logs/`;
-Windows `%APPDATA%\DesignCraft\logs\`). A start launched from a desktop menu or the Dock has no
-terminal, so this file is what to attach to a bug report: the crash guard's panic report and a
-failed crash-recovery save land there. Each launch moves the previous log to `designcraft.1.log`
-(and that one to `designcraft.2.log`), so the log of a run that crashed survives the next start.
-The file stops growing at 16 MiB. `--version` writes no file.
+Windows `%APPDATA%\DesignCraft\logs\`). Uma inicialização por um menu do desktop ou pela Dock não tem
+terminal, então este é o arquivo a anexar em um relato de bug: o relatório de panic da proteção contra travamentos e uma
+falha ao salvar a recuperação vão parar lá. Cada inicialização move o log anterior para `designcraft.1.log`
+(e esse para `designcraft.2.log`), então o log de uma execução que travou sobrevive à próxima inicialização.
+O arquivo para de crescer em 16 MiB. `--version` não grava arquivo.
 
-| Variable | Effect |
+| Variável | Efeito |
 |---|---|
-| `RUST_LOG` | Log levels for standard error and the log file. Default: `info` for DesignCraft's own crates, `warn` for everything else. env_logger-style directives replace that, e.g. `RUST_LOG=debug`, `RUST_LOG=warn,designcraft_render=trace` or `RUST_LOG=info,wgpu_core=warn`; a directive ending in `*` covers every target starting with it (`designcraft*=debug`). |
-| `WGPU_BACKEND` | The graphics backend that composites the window: `dx12`, `vulkan`, `gl` or `metal` (a comma-separated list lets wgpu choose among them). Default: DirectX 12 on Windows, Vulkan on Linux, Metal on macOS, with OpenGL as the fallback. Setting it also turns off the start-up fallback described below. |
-| `WGPU_VALIDATION_INDIRECT_CALL` | `1` turns wgpu's check of indirect draw arguments back on. DesignCraft draws nothing indirectly and turns it off, since the compute shader the check needs fails to compile on some drivers (Metal on an Intel Iris Pro), which lost the device before the window opened. |
+| `RUST_LOG` | Níveis de log para a saída de erro padrão e o arquivo de log. Padrão: `info` para os crates do próprio DesignCraft, `warn` para o resto. Diretivas no estilo env_logger substituem isso, por exemplo `RUST_LOG=debug`, `RUST_LOG=warn,designcraft_render=trace` ou `RUST_LOG=info,wgpu_core=warn`; uma diretiva terminada em `*` cobre todo alvo que comece com ela (`designcraft*=debug`). |
+| `WGPU_BACKEND` | O backend gráfico que compõe a janela: `dx12`, `vulkan`, `gl` ou `metal` (uma lista separada por vírgulas deixa o wgpu escolher entre eles). Padrão: DirectX 12 no Windows, Vulkan no Linux, Metal no macOS, com OpenGL como alternativa. Definir essa variável também desliga a alternativa de inicialização descrita abaixo. |
+| `WGPU_VALIDATION_INDIRECT_CALL` | `1` religa a verificação do wgpu sobre argumentos de desenho indireto. O DesignCraft não desenha nada de forma indireta e a desliga, já que o compute shader de que a verificação precisa não compila em alguns drivers (Metal em uma Intel Iris Pro), o que derrubava o dispositivo antes de a janela abrir. |
 
-The logger is `apps/designcraft/src/logging.rs`; the web build logs to the browser console instead.
+O logger está em `apps/designcraft/src/logging.rs`; a build web registra no console do navegador.
 
-### Graphics backend
+### Backend gráfico
 
-The canvas is rendered on the CPU; the GPU only composites the interface, through wgpu. A
-graphics driver that faults takes the process down before any Rust code can catch it, so the
-backend is chosen before the window exists, and a start that never showed a frame is remembered:
-`gpu.json` in the settings directory records the backend being tried until the first frame has
-been presented. A record left behind means that backend crashed (or the app was killed) at
-start-up, so the next start tries the next one (DirectX 12, Vulkan, then OpenGL on Windows;
-Vulkan, then OpenGL on Linux) and says so in the status bar. The list starts over once every
-backend has failed, or with a new DesignCraft version; delete the file or set `WGPU_BACKEND` to
-start afresh. Seen in the wild: on an AMD hybrid-graphics laptop (a Radeon RX 6800M beside an
-integrated Radeon) the AMD Vulkan driver faulted at the first present, which is why DirectX 12 is
-the Windows default. The code is `apps/designcraft/src/gpu.rs`.
+A área de trabalho é renderizada na CPU; a GPU só compõe a interface, pelo wgpu. Um
+driver de vídeo com falha derruba o processo antes que qualquer código Rust consiga capturá-la, então o
+backend é escolhido antes de a janela existir, e uma inicialização que nunca mostrou um quadro é lembrada:
+`gpu.json` no diretório de configurações registra o backend em teste até o primeiro quadro ser
+apresentado. Um registro que ficou para trás significa que aquele backend travou (ou o app foi encerrado) na
+inicialização, então a próxima inicialização tenta o próximo (DirectX 12, Vulkan e depois OpenGL no Windows;
+Vulkan e depois OpenGL no Linux) e avisa na barra de status. A lista recomeça quando todos os
+backends falharam, ou com uma nova versão do DesignCraft; apague o arquivo ou defina `WGPU_BACKEND` para
+começar do zero. Caso real: em um notebook AMD com gráficos híbridos (uma Radeon RX 6800M ao lado de uma
+Radeon integrada), o driver Vulkan da AMD falhou na primeira apresentação, e é por isso que o DirectX 12 é
+o padrão no Windows. O código está em `apps/designcraft/src/gpu.rs`.
 
 ### Web
 
 ```sh
-cd apps/designcraft-web && trunk build --release          # → dist/web (serve it with any static server)
+cd apps/designcraft-web && trunk build --release          # → dist/web (sirva com qualquer servidor estático)
 cd apps/designcraft-web && trunk serve --release          # http://127.0.0.1:8767
 ```
 
-You need [trunk](https://trunkrs.dev) and the `wasm32-unknown-unknown` target. The same app runs
-through eframe's web runner on WebGPU, falling back to WebGL2 (`?webgl` forces it; `?sample` opens
-the sample magazine). Open and Place use the browser's file picker, and dropping files works too.
-Save and Export download the file. The web build has no control channel.
+Você precisa do [trunk](https://trunkrs.dev) e do target `wasm32-unknown-unknown`. O mesmo app roda
+pelo web runner do eframe em WebGPU, com WebGL2 como alternativa (`?webgl` força o WebGL2; `?sample` abre
+a revista de exemplo). Abrir e Inserir usam o seletor de arquivos do navegador, e soltar arquivos também funciona.
+Salvar e Exportar baixam o arquivo. A build web não tem canal de controle.
 
-## Architecture
+## Arquitetura
 
-DesignCraft is an engine-first Cargo workspace with enforced layering (`cargo xtask layers`). The
-egui frontend is a separate crate, so the UI can be swapped without touching the engine.
+O DesignCraft é um workspace Cargo com o motor em primeiro lugar e separação em camadas garantida (`cargo xtask layers`). O
+frontend egui é um crate separado, então a interface pode ser trocada sem mexer no motor.
 
-| Layer | Crates |
+| Camada | Crates |
 |---|---|
-| L0 | `geom` (paths, units & measurement parsing, corner options) · `color` (CMYK/RGB/Lab, swatches, tints, gradients) |
-| L1 | `doc` (spreads, pages, parents, layers, frames, stories, styles) · `fonts` (font DB, shaping, outlines) |
-| L2 | `compose` (the text engine) |
+| L0 | `geom` (demarcadores, unidades e leitura de medidas, opções de canto) · `color` (CMYK/RGB/Lab, amostras, tintas, gradientes) |
+| L1 | `doc` (páginas duplas, páginas, páginas-mãe, camadas, quadros, matérias, estilos) · `fonts` (banco de fontes, shaping, contornos) |
+| L2 | `compose` (o motor de texto) |
 | L3 | `render` (vello_cpu) |
-| L4 | `tools` (pointer events → commands + overlays) |
-| L5 | `engine` (session, history, command registry) |
-| L6 | `ui-egui` (InDesign-style UI, control channel) |
+| L4 | `tools` (eventos de ponteiro → comandos + sobreposições) |
+| L5 | `engine` (sessão, histórico, registro de comandos) |
+| L6 | `ui-egui` (interface no estilo InDesign, canal de controle) |
 | L7 | `apps/designcraft`, `apps/designcraft-cli`, `apps/designcraft-web` |
 
-- **Status and milestones:** [ROADMAP.md](ROADMAP.md) (stage: pre-alpha); how close to InDesign: [`docs/target-app-parity.md`](docs/target-app-parity.md); known gaps: [`docs/gaps.md`](docs/gaps.md)
-- **Contributor and agent rules** (clean-room, asset policy, quality gates): [`AGENTS.md`](AGENTS.md)
-- **Bundled assets:** every one is listed with its licence in [`ASSETS.md`](ASSETS.md)
-- **App icon and colour:** a calico cat in a polka-dot scarf on DesignCraft green `#7bb51c`; see [`assets/app-icon/`](assets/app-icon/README.md)
+- **Status e marcos:** [ROADMAP.md](ROADMAP.md) (fase: pré-alpha); quão perto do InDesign: [`docs/target-app-parity.md`](docs/target-app-parity.md); lacunas conhecidas: [`docs/gaps.md`](docs/gaps.md)
+- **Regras para colaboradores e agentes** (clean-room, política de recursos, critérios de qualidade): [`AGENTS.md`](AGENTS.md)
+- **Recursos incluídos:** todos estão listados com suas licenças em [`ASSETS.md`](ASSETS.md)
+- **Ícone e cor do app:** um gato malhado com cachecol de bolinhas sobre o verde do DesignCraft `#7bb51c`; veja [`assets/app-icon/`](assets/app-icon/README.md)
 
 ## Downloads
 
-**New to DesignCraft?** Download it from the [DesignCraft page on getartcraft.com](https://getartcraft.com/apps/designcraft). That's the easiest way to install it.
+**Novo no DesignCraft?** Baixe pela [página do DesignCraft no getartcraft.com](https://getartcraft.com/apps/designcraft). É o jeito mais fácil de instalar.
 
-**Want a specific build or format?** On GitHub, the [latest release](https://github.com/storytold/designcraft/releases/latest) has every build listed below, and [all releases](https://github.com/storytold/designcraft/releases) has earlier versions and their notes. `<ver>` in the file names is the version number, and `SHA256SUMS.txt` lists a checksum for every file.
+**Quer uma build ou formato específico?** No GitHub, a [release mais recente](https://github.com/storytold/designcraft/releases/latest) tem todas as builds listadas abaixo, e [todas as releases](https://github.com/storytold/designcraft/releases) tem as versões anteriores e suas notas. `<ver>` nos nomes dos arquivos é o número da versão, e `SHA256SUMS.txt` lista um checksum para cada arquivo.
 
 ### Windows
 
-| Build | Installer | Portable |
+| Build | Instalador | Portátil |
 |---|---|---|
-| x64 (64-bit Intel/AMD) | `designcraft-<ver>-windows-x64.msi` | `designcraft-<ver>-windows-x64-portable.zip` |
-| arm64 (Snapdragon and other ARM PCs) | `designcraft-<ver>-windows-arm64.msi` | `designcraft-<ver>-windows-arm64-portable.zip` |
-| x86 (32-bit) | `designcraft-<ver>-windows-x86.msi` | `designcraft-<ver>-windows-x86-portable.zip` |
+| x64 (Intel/AMD 64 bits) | `designcraft-<ver>-windows-x64.msi` | `designcraft-<ver>-windows-x64-portable.zip` |
+| arm64 (Snapdragon e outros PCs ARM) | `designcraft-<ver>-windows-arm64.msi` | `designcraft-<ver>-windows-arm64-portable.zip` |
+| x86 (32 bits) | `designcraft-<ver>-windows-x86.msi` | `designcraft-<ver>-windows-x86-portable.zip` |
 
-Installers and executables are code-signed.
+Instaladores e executáveis têm assinatura de código.
 
 ### macOS
 
-| Build | File | Notes |
+| Build | Arquivo | Observações |
 |---|---|---|
-| App, universal (Apple silicon + Intel) | `designcraft-<ver>-macos-universal.dmg` | Signed and notarized |
-| Command-line tool, universal | `designcraft-cli-<ver>-macos-universal.zip` | Signed and notarized |
+| App, universal (Apple silicon + Intel) | `designcraft-<ver>-macos-universal.dmg` | Assinado e notarizado |
+| Ferramenta de linha de comando, universal | `designcraft-cli-<ver>-macos-universal.zip` | Assinada e notarizada |
 
 ### Linux
 
-| Format | x86_64 | aarch64 (ARM64) | Notes |
+| Formato | x86_64 | aarch64 (ARM64) | Observações |
 |---|---|---|---|
-| AppImage | `designcraft-<ver>-linux-x86_64.AppImage` | `designcraft-<ver>-linux-aarch64.AppImage` | Runs anywhere; updates itself with [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (`.zsync` files) |
-| Flatpak | `designcraft-<ver>-linux-x86_64.flatpak` | `designcraft-<ver>-linux-aarch64.flatpak` | Sandboxed; `flatpak install --user <file>` |
+| AppImage | `designcraft-<ver>-linux-x86_64.AppImage` | `designcraft-<ver>-linux-aarch64.AppImage` | Roda em qualquer lugar; atualiza-se com o [AppImageUpdate](https://github.com/AppImageCommunity/AppImageUpdate) (arquivos `.zsync`) |
+| Flatpak | `designcraft-<ver>-linux-x86_64.flatpak` | `designcraft-<ver>-linux-aarch64.flatpak` | Em sandbox; `flatpak install --user <arquivo>` |
 | Debian/Ubuntu | `designcraft-<ver>-linux-x86_64.deb` | `designcraft-<ver>-linux-aarch64.deb` | |
 | Fedora/RHEL/openSUSE | `designcraft-<ver>-linux-x86_64.rpm` | `designcraft-<ver>-linux-aarch64.rpm` | |
-| Arch Linux/Manjaro | `designcraft-<ver>-linux-x86_64.pkg.tar.zst` | `designcraft-<ver>-linux-aarch64.pkg.tar.zst` | `sudo pacman -U <file>`; installs as `ai.storyteller.designcraft`, replacing an AUR package |
-| Tarball | `designcraft-<ver>-linux-x86_64.tar.gz` | `designcraft-<ver>-linux-aarch64.tar.gz` | Unpack anywhere |
+| Arch Linux/Manjaro | `designcraft-<ver>-linux-x86_64.pkg.tar.zst` | `designcraft-<ver>-linux-aarch64.pkg.tar.zst` | `sudo pacman -U <arquivo>`; instala como `ai.storyteller.designcraft`, substituindo um pacote do AUR |
+| Tarball | `designcraft-<ver>-linux-x86_64.tar.gz` | `designcraft-<ver>-linux-aarch64.tar.gz` | Descompacte onde quiser |
 
-RISC-V (riscv64): `designcraft-<ver>-linux-riscv64.tar.gz` only, cross-compiled; needs glibc 2.39+ (Ubuntu 24.04 or newer).
+RISC-V (riscv64): só `designcraft-<ver>-linux-riscv64.tar.gz`, com compilação cruzada; precisa de glibc 2.39+ (Ubuntu 24.04 ou mais recente).
 
 ### FreeBSD
 
-| Build | File |
+| Build | Arquivo |
 |---|---|
 | x86_64 | `designcraft-<ver>-freebsd-x86_64.tar.gz` |
 
 ### Web (WebAssembly)
 
-| Build | File | Notes |
+| Build | Arquivo | Observações |
 |---|---|---|
-| Static site | `designcraft-web-<ver>.zip` | Runs in a modern browser; host it on any static server |
+| Site estático | `designcraft-web-<ver>.zip` | Roda em um navegador moderno; hospede em qualquer servidor estático |
 
-## The Crafting Apps
+## Os Crafting Apps
 
-DesignCraft is one of the **Crafting Apps**: free, open-source creative tools from the
-[ArtCraft](https://getartcraft.com/) team, each written from scratch in Rust and each able to
-stand on its own.
+O DesignCraft é um dos **Crafting Apps**: ferramentas criativas gratuitas e de código aberto da equipe
+[ArtCraft](https://getartcraft.com/), cada uma escrita do zero em Rust e cada uma capaz de
+funcionar sozinha.
 
-| | App | What it's for | Code | Learn more |
+| | App | Para que serve | Código | Saiba mais |
 |:-:|---|---|---|---|
-| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Image editing: layers, masks, type and real PSD files | [GitHub](https://github.com/storytold/photocraft) | [Website](https://getartcraft.com/apps/photocraft) |
-| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Vector illustration | [GitHub](https://github.com/storytold/vectorcraft) | [Website](https://getartcraft.com/apps/vectorcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Video editing, color and sound | [GitHub](https://github.com/storytold/filmcraft) | [Website](https://getartcraft.com/apps/filmcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Photo library and raw development | [GitHub](https://github.com/storytold/lightcraft) | [Website](https://getartcraft.com/apps/lightcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Reading, organizing and protecting PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Website](https://getartcraft.com/apps/pdfcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics and visual effects | [GitHub](https://github.com/storytold/effectcraft) | [Website](https://getartcraft.com/apps/effectcraft) |
-| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | **Page layout and publishing · you are here** | [GitHub](https://github.com/storytold/designcraft) | [Website](https://getartcraft.com/apps/designcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/photocraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.photocraft.png" alt="" width="32" height="32"> | **PhotoCraft** | Edição de imagens: camadas, máscaras, texto e arquivos PSD de verdade | [GitHub](https://github.com/storytold/photocraft) | [Site](https://getartcraft.com/apps/photocraft) |
+| <img src="https://raw.githubusercontent.com/storytold/vectorcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.vectorcraft.png" alt="" width="32" height="32"> | **VectorCraft** | Ilustração vetorial | [GitHub](https://github.com/storytold/vectorcraft) | [Site](https://getartcraft.com/apps/vectorcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/filmcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.filmcraft.png" alt="" width="32" height="32"> | **FilmCraft** | Edição de vídeo, cor e som | [GitHub](https://github.com/storytold/filmcraft) | [Site](https://getartcraft.com/apps/filmcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/lightcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.lightcraft.png" alt="" width="32" height="32"> | **LightCraft** | Biblioteca de fotos e revelação de raw | [GitHub](https://github.com/storytold/lightcraft) | [Site](https://getartcraft.com/apps/lightcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/pdfcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.pdfcraft.png" alt="" width="32" height="32"> | **PdfCraft** | Leitura, organização e proteção de PDFs | [GitHub](https://github.com/storytold/pdfcraft) | [Site](https://getartcraft.com/apps/pdfcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/effectcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.effectcraft.png" alt="" width="32" height="32"> | **EffectCraft** | Motion graphics e efeitos visuais | [GitHub](https://github.com/storytold/effectcraft) | [Site](https://getartcraft.com/apps/effectcraft) |
+| <img src="https://raw.githubusercontent.com/storytold/designcraft/main/assets/app-icon/hicolor/64x64/apps/ai.storyteller.designcraft.png" alt="" width="32" height="32"> | **DesignCraft** | **Diagramação e publicação · você está aqui** | [GitHub](https://github.com/storytold/designcraft) | [Site](https://getartcraft.com/apps/designcraft) |
 
-And [**ArtCraft**](https://getartcraft.com/) itself, our AI image and video studio for artists who want real control.
+E o próprio [**ArtCraft**](https://getartcraft.com/), nosso estúdio de imagem e vídeo com IA para artistas que querem controle de verdade.
 
 <br>
 
 <p align="center">
-  <a href="https://discord.gg/artcraft"><img alt="Join the ArtCraft community on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
+  <a href="https://discord.gg/artcraft"><img alt="Entre na comunidade ArtCraft no Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a>
 </p>
 
-<h3 align="center">Come make things with us</h3>
+<h3 align="center">Venha criar com a gente</h3>
 
 <p align="center">
-  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
-  set type, and people still figuring out what they like to make. Share what you're working on,
-  ask for help, tell us what's broken, or tell us what you wish these tools could do.
-  Whatever your medium and however long you've been at it, you're welcome here.
+  Nosso Discord é onde artistas de todo tipo se encontram: gente que pinta, fotografa, desenha, edita filmes,
+  faz tipografia, e gente que ainda está descobrindo o que gosta de criar. Mostre o que você está fazendo,
+  peça ajuda, conte o que está quebrado ou o que você gostaria que essas ferramentas fizessem.
+  Qualquer que seja seu meio e há quanto tempo você está nisso, você é bem-vindo aqui.
 </p>
 
 <p align="center">
   <a href="https://discord.gg/artcraft"><b>discord.gg/artcraft</b></a> ·
   <a href="https://getartcraft.com/">getartcraft.com</a> ·
-  <a href="https://getartcraft.com/apps">The Crafting Apps</a> ·
+  <a href="https://getartcraft.com/apps">Os Crafting Apps</a> ·
   <a href="https://getartcraft.com/apps/designcraft">DesignCraft</a>
 </p>
 
-## License and credits
+## Licença e créditos
 
-DesignCraft is dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-Copyright (c) 2026 ArtCraft Team and the DesignCraft contributors. Required notices are in [NOTICE](NOTICE).
+O DesignCraft tem licença dupla [MIT](LICENSE-MIT) ou [Apache-2.0](LICENSE-APACHE), à sua escolha.
+Copyright (c) 2026 ArtCraft Team e colaboradores do DesignCraft. Os avisos obrigatórios estão em [NOTICE](NOTICE).
 
-Bundled fonts, icons, images and other assets keep their own open licenses; each one is listed
-with its author, source and license in [ASSETS.md](ASSETS.md).
+Fontes, ícones, imagens e outros recursos incluídos mantêm suas próprias licenças abertas; cada um está listado
+com autor, fonte e licença em [ASSETS.md](ASSETS.md).
 
-The bundled fonts, and the craft-fonts fonts embedded by release builds, are under the SIL Open
-Font License; all UI icons are drawn in code and are original.
+As fontes incluídas, e as fontes do craft-fonts incorporadas nas builds de release, estão sob a SIL Open
+Font License; todos os ícones da interface são desenhados em código e são originais.
 
-The ArtCraft name, wordmark and logos in [`docs/brand/`](docs/brand/) are trademarks of the
-ArtCraft Team and are not covered by this license. They may be used only unmodified, and only as
-part of this repository and DesignCraft, under [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
-Forks and modified versions must remove them.
+O nome, o logotipo e as marcas ArtCraft em [`docs/brand/`](docs/brand/) são marcas registradas da
+ArtCraft Team e não estão cobertos por esta licença. Só podem ser usados sem modificação, e apenas como
+parte deste repositório e do DesignCraft, conforme [`docs/brand/LICENSE-brand.txt`](docs/brand/LICENSE-brand.txt).
+Forks e versões modificadas devem removê-los.
 
-<sub>Adobe, Photoshop, Illustrator, Premiere Pro, Lightroom, Acrobat, After Effects and InDesign are trademarks or registered trademarks of Adobe Inc. in the United States and/or other countries. DesignCraft is an independent, open-source project and is not affiliated with, sponsored by or endorsed by Adobe Inc.; these names are used only to describe the workflows it is compatible with.</sub>
+<sub>Adobe, Photoshop, Illustrator, Premiere Pro, Lightroom, Acrobat, After Effects e InDesign são marcas comerciais ou registradas da Adobe Inc. nos Estados Unidos e/ou em outros países. O DesignCraft é um projeto independente e de código aberto, sem afiliação, patrocínio ou endosso da Adobe Inc.; esses nomes são usados só para descrever os fluxos de trabalho com que ele é compatível.</sub>
 
 <br>
 
 <p align="center">
-  <a href="https://getartcraft.com/"><img alt="ArtCraft" src="docs/brand/artcraft-mark.svg" width="28"></a><br>
-  <sub>Made by the <a href="https://getartcraft.com/">ArtCraft</a> team and community.</sub>
+  <sub>Feito pela equipe e pela comunidade <a href="https://getartcraft.com/">ArtCraft</a>.</sub>
 </p>
